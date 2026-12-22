@@ -69,6 +69,12 @@ ol.how li{padding-left:4px}
 .time{display:inline-block;background:var(--teal-l);border-radius:6px;padding:2px 8px;font-weight:600;font-size:14px}
 kbd{font:inherit;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 5px}
 [hidden]{display:none!important}
+.howto{margin-top:6px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--ink);cursor:auto}
+.howto summary{color:var(--teal-t)}
+.choice b,.choice span{pointer-events:none}
+.howto summary{cursor:pointer;font-weight:600}
+.howto ol{margin:10px 0 6px;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.howto .note{margin:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .chip{font-size:13px;font-weight:600;background:var(--teal-l);color:#00634F;border-radius:20px;padding:4px 12px}
 .get{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 6px}
@@ -138,7 +144,7 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
   <section class="demo" id="demo">
     <div class="demo-head"><h2>Try it – with a made-up portfolio</h2><span class="tag">Demo data, not a real account</span></div>
     <div class="frame"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">Finance Bot – on your computer</span></div>
-      <iframe src="demo.html?v=1796112244" title="Finance Bot demo with made-up data" loading="lazy"></iframe></div>
+      <iframe src="demo.html?v=1797921220" title="Finance Bot demo with made-up data" loading="lazy"></iframe></div>
   </section>
 
   <section class="info">
@@ -158,8 +164,20 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
       <h2 id="dlg-title">How should the page get your holdings?</h2>
       <p class="note" style="margin:6px 0 14px">You can change this later.</p>
       <div class="choices">
-        <button class="choice" type="button" data-q="tws" data-v="1"><span class="pill good">Live</span><b>Live link to my Trader Workstation</b><span>Holdings and IBKR’s latest prices for everything – stocks, bonds and options. Read-only; TWS must be open.</span></button>
-        <button class="choice" type="button" data-q="tws" data-v="0"><span class="pill">Simple</span><b>I upload IBKR reports (CSV)</b><span>Holdings as at the report date. Stock and ETF prices are updated from Yahoo Finance; bonds and options keep the report’s price.</span></button>
+        <div class="choice" role="button" tabindex="0" aria-pressed="false" data-q="tws" data-v="1"><span class="pill good">Live</span><b>Live link to my Trader Workstation</b><span>Holdings and IBKR’s latest prices for everything – stocks, bonds and options. Read-only; TWS must be open.</span></div>
+        <div class="choice" role="button" tabindex="0" aria-pressed="false" data-q="tws" data-v="0"><span class="pill">Simple</span><b>I upload IBKR reports (CSV)</b><span>Holdings as at the report date. Stock and ETF prices are updated from Yahoo Finance; bonds and options keep the report’s price.</span>
+        <details class="howto">
+        <summary>How do I download a report from IBKR?</summary>
+        <ol>
+          <li>Log in to <b>IBKR Client Portal</b> (the website, not Trader Workstation).</li>
+          <li>Open <b>Performance &amp; Reports → Statements</b>.</li>
+          <li>Next to <b>Activity</b>, click the arrow to run it.</li>
+          <li>Choose Period <b>Daily</b> (or any period – the holdings are as at its last day) and Format <b>CSV</b>.</li>
+          <li>Click <b>Run</b> / <b>Download</b>. The file lands in your <b>Downloads</b> folder.</li>
+          <li>In Finance Bot, press <b>Load IBKR report</b> and pick the file. Do this again whenever you want newer holdings.</li>
+        </ol>
+        <p class="note">Choose CSV, not PDF – the page reads the CSV. Menu names can differ slightly between IBKR versions.</p>
+      </details></div>
       </div>
     </div>
 
@@ -241,11 +259,15 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
   document.querySelector('[data-close]').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   $('#back').addEventListener('click',function(){show(step-1);});
-  document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+  function choose(b){
     var q=b.getAttribute('data-q');pick[q]=b.getAttribute('data-v');
     document.querySelectorAll('[data-q="'+q+'"]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
     setTimeout(function(){show(q==='tws'?2:3);},150);
-  });});
+  }
+  document.querySelectorAll('.choice').forEach(function(b){
+    b.addEventListener('click',function(e){if(e.target.closest('details'))return;choose(b);});      // the how-to fold only opens
+    b.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('details')){e.preventDefault();choose(b);}});
+  });
   $('#other-os').addEventListener('click',function(){os=os==='mac'?'win':'mac';fill();});
 })();
 </script>
