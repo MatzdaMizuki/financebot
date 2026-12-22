@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Finance Bot</title>
+<title>Minna – Finance Agent</title>
 <meta name="description" content="See your portfolio clearly: asset classes, currencies, home bias, overlap and fees - on your own computer.">
 <style>
 :root{--ink:#05050F;--muted:#4A4F57;--line:#E3E5E8;--bg:#F4F4F4;--teal:#00D4B8;--teal-t:#00897A;--teal-l:#E0FAF6;--indigo:#1D0E65;--cream:#FCF6E6;--warn:#FFF4E5}
@@ -121,7 +121,7 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><i aria-hidden="true"></i>Finance Bot</div>
+<header><div class="wrap"><div class="brand"><i aria-hidden="true"></i><span style="line-height:1.15">Minna<small style="display:block;font-size:12px;font-weight:400;opacity:.7">Finance Agent</small></span></div>
 <button class="btn primary" type="button" data-open>Set up on my computer</button></div></header>
 
 <main class="wrap">
@@ -143,8 +143,8 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
 
   <section class="demo" id="demo">
     <div class="demo-head"><h2>Try it – with a made-up portfolio</h2><span class="tag">Demo data, not a real account</span></div>
-    <div class="frame"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">Finance Bot – on your computer</span></div>
-      <iframe src="demo.html?v=1797921220" title="Finance Bot demo with made-up data" loading="lazy"></iframe></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">Minna – on your computer</span></div>
+      <iframe src="demo.html?v=1797922045" title="Minna demo with made-up data" loading="lazy"></iframe></div>
   </section>
 
   <section class="info">
@@ -154,7 +154,7 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
   </section>
 </main>
 
-<footer><div class="wrap">Finance Bot is an educational analysis, not financial advice.</div></footer>
+<footer><div class="wrap">Minna Finance Agent is an educational analysis, not financial advice.</div></footer>
 
 <dialog id="setup" aria-labelledby="dlg-title">
   <div class="dlg">
@@ -174,7 +174,7 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
           <li>Next to <b>Activity</b>, click the arrow to run it.</li>
           <li>Choose Period <b>Daily</b> (or any period – the holdings are as at its last day) and Format <b>CSV</b>.</li>
           <li>Click <b>Run</b> / <b>Download</b>. The file lands in your <b>Downloads</b> folder.</li>
-          <li>In Finance Bot, press <b>Load IBKR report</b> and pick the file. Do this again whenever you want newer holdings.</li>
+          <li>In Minna, press <b>Load IBKR report</b> and pick the file. Do this again whenever you want newer holdings.</li>
         </ol>
         <p class="note">Choose CSV, not PDF – the page reads the CSV. Menu names can differ slightly between IBKR versions.</p>
       </details></div>
@@ -191,7 +191,7 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
     </div>
 
     <div data-step="3" hidden>
-      <h2 id="dl-title">Get Finance Bot</h2>
+      <h2 id="dl-title">Get Minna</h2>
       <p class="chips" id="summary"></p>
       <div class="get"><a class="btn primary big" id="dl" href="#" download>Download</a>
         <button class="linkbtn" type="button" id="other-os"></button></div>
@@ -219,7 +219,7 @@ ol.cards3.four{grid-template-columns:repeat(4,1fr)}
     var file='FinanceBot-'+(os==='mac'?'Mac':'Windows')+'-'+(live?'live':'csv')+'-'+(local?'local':'cloud')+'.zip';
     var mac=os==='mac',name=mac?'Mac':'Windows';
     $('#dl').href='downloads/'+file;$('#dl').textContent='Download for '+name;
-    $('#dl-title').textContent='Get Finance Bot for '+name;
+    $('#dl-title').textContent='Get Minna for '+name;
     $('#other-os').textContent='Not on a '+name+'? Get the '+(mac?'Windows':'Mac')+' version';
     $('#summary').innerHTML='<span class="chip">'+(live?'Live link to Trader Workstation':'IBKR reports (CSV)')+'</span><span class="chip">'+(local?'Local AI · private':'Cloud AI')+'</span>';
     var mins=local?'20–40 minutes':'5 minutes';
